@@ -4,8 +4,8 @@
     "homepage": "https://tauritavern.github.io",
     "license": "AGPL-3.0",
     "notes": [
-        "数据默认在系统的应用数据目录，可在 设置 → 系统 → 数据目录 里迁移到自选路径，重启后生效。",
-        "若改过数据目录，安装目录里的 tauritavern-runtime.json 会被升级覆盖，请记下自己选的路径以便重新设置。"
+        "便携安装：安装时在程序目录写入 portable.flag 标记，数据、日志和导入导出归档都留在程序目录，并被 persist 接管（$persist_dir），升级和卸载都不会丢。",
+        "应用内更新只提示下载、不会自行安装；请用 scoop update tauritavern 升级，也可以在版本设置里关掉更新弹窗。"
     ],
     "architecture": {
         "64bit": {
@@ -20,6 +20,14 @@
             "Remove-Item \"$dir\\uninstall.exe\" -Force -ErrorAction SilentlyContinue"
         ]
     },
+    "post_install": [
+        "New-Item -ItemType File -Path \"$dir\\portable.flag\" -Force | Out-Null"
+    ],
+    "persist": [
+        "data",
+        "logs",
+        ".data-archive"
+    ],
     "shortcuts": [
         [
             "tauritavern.exe",

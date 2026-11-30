@@ -13,7 +13,13 @@
 | `tauritavern` | 用 Tauri + Rust 重写的 SillyTavern：流式渲染与分词大幅提速，支持 Chat Completion 与 Text Completion。 | [Darkatse/TauriTavern](https://github.com/Darkatse/TauriTavern) |
 | `winshun` | 免费开源的 Windows 快速搜索启动器：拼音秒搜文件、Word/Excel/PDF 全文搜索、剪贴板历史、任务栏搜索框、插件与 MCP 服务器。 | [LingCore/WinShun](https://github.com/LingCore/WinShun) |
 
-三个应用的用户数据都不在安装目录（`luker` 在 `%APPDATA%\Luker`，`tauritavern` 在系统应用数据目录，`winshun` 在 `scoop\persist\winshun\data`），所以 `scoop update` 覆盖程序目录不会丢配置和聊天记录。
+三个都是**便携式安装**，用户数据全在 `%SCOOP%\persist\<app>` 下，`scoop update` 覆盖程序目录不会丢，卸载时默认也保留（`scoop uninstall -p` 才会一并删除）：
+
+| 应用 | 便携方式 |
+| --- | --- |
+| `luker` | 安装时设环境变量 `LUKER_DESKTOP_DEFAULT_USER_DATA=$dir\profile`，应用根目录（`config.yaml`、`data`、`plugins`、`extensions`）落到 persist；同时设 `LUKER_DISABLEUPDATECHECK=true`，避免应用内更新另装一份。 |
+| `tauritavern` | `post_install` 在程序目录写 `portable.flag`，应用进入便携模式，`data`、`logs`、`.data-archive` 都留在程序目录并被 persist 接管。 |
+| `winshun` | 直接 `persist` 它的 `data` 目录。 |
 
 ## 安装与升级
 
@@ -31,7 +37,8 @@ bucket 别名可以随便取，例如 `scoop bucket add mine https://github.com/
 ### 注意事项
 
 - `winshun`：键盘拦截、NTFS 索引等功能需要管理员权限；升级前先退出 WinShun，文件被占用时覆盖会失败；软件内的增量更新只下载变化的部分，Scoop 走的是完整便携包，两边数据格式一致。
-- `luker`、`tauritavern`：应用内的更新提示请忽略，统一用 `scoop update` 升级，否则会额外装一份。
+- `luker`：应用内更新检查已由环境变量关掉，统一用 `scoop update luker`；之前在 `%APPDATA%\Luker` 有旧数据的不会自动迁移，可在 用户设置 → 账户 → 存储 里改数据目录。
+- `tauritavern`：应用内更新只提示下载、不会自行安装；想在启动时不再弹提示，可在版本设置里关掉更新弹窗。
 
 ## 维护方式
 

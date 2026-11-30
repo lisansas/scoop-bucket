@@ -4,9 +4,15 @@
     "homepage": "https://luker.cups.moe",
     "license": "AGPL-3.0",
     "notes": [
-        "数据（chats、presets、plugins、config.yaml）存放在 %APPDATA%\\Luker，升级和卸载都不会动它。",
-        "请用 scoop update luker 升级，不要用应用内的更新提示，否则会另外装一份。"
+        "便携安装：数据根目录由 LUKER_DESKTOP_DEFAULT_USER_DATA 指到 $persist_dir\\profile，配置、聊天、插件、扩展都在里面，升级和卸载都不会丢。",
+        "安装时已写入 LUKER_DISABLEUPDATECHECK=true，应用内不再提示更新，请用 scoop update luker 升级。",
+        "之前在别处装过 Luker 的话，%APPDATA%\\Luker 里的旧数据不会自动迁移，可到 用户设置 → 账户 → 存储 里改数据目录。"
     ],
+    "env_set": {
+        "LUKER_DESKTOP_DEFAULT_USER_DATA": "$dir\\profile",
+        "LUKER_DISABLEUPDATECHECK": "true"
+    },
+    "persist": "profile",
     "architecture": {
         "64bit": {
             "url": "https://github.com/funnycups/Luker/releases/download/v2.9.0/Luker-2.9.0-win-x64.zip",
