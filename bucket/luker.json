@@ -1,0 +1,39 @@
+{
+    "version": "2.9.0",
+    "description": "面向高级用户的 LLM 前端，兼容 SillyTavern 的角色扮演聊天平台：记忆图谱、多智能体编排、Workbench 工作台与请求检查器，自带 Windows/macOS/Linux 桌面端。",
+    "homepage": "https://luker.cups.moe",
+    "license": "AGPL-3.0",
+    "notes": [
+        "数据（chats、presets、plugins、config.yaml）存放在 %APPDATA%\\Luker，升级和卸载都不会动它。",
+        "请用 scoop update luker 升级，不要用应用内的更新提示，否则会另外装一份。"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/funnycups/Luker/releases/download/v2.9.0/Luker-2.9.0-win-x64.zip",
+            "hash": "b11c0a7b46e5b2b85384a0934594b897d20819574058eedd3bf1e3e426d8bcc5"
+        },
+        "arm64": {
+            "url": "https://github.com/funnycups/Luker/releases/download/v2.9.0/Luker-2.9.0-win-arm64.zip",
+            "hash": "82bd437da9cdc304f189e82316b4907f9cfa882b611ca0bec852940dad2203bc"
+        }
+    },
+    "shortcuts": [
+        [
+            "Luker.exe",
+            "Luker"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/funnycups/Luker"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/funnycups/Luker/releases/download/v$version/Luker-$version-win-x64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/funnycups/Luker/releases/download/v$version/Luker-$version-win-arm64.zip"
+            }
+        }
+    }
+}

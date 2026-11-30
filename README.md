@@ -9,33 +9,35 @@
 
 | 名称 | 说明 | 上游 |
 | --- | --- | --- |
+| `luker` | 面向高级用户的 LLM 前端，兼容 SillyTavern 的角色扮演聊天平台：记忆图谱、多智能体编排、Workbench 工作台与请求检查器，自带桌面端。 | [funnycups/Luker](https://github.com/funnycups/Luker) |
+| `tauritavern` | 用 Tauri + Rust 重写的 SillyTavern：流式渲染与分词大幅提速，支持 Chat Completion 与 Text Completion。 | [Darkatse/TauriTavern](https://github.com/Darkatse/TauriTavern) |
 | `winshun` | 免费开源的 Windows 快速搜索启动器：拼音秒搜文件、Word/Excel/PDF 全文搜索、剪贴板历史、任务栏搜索框、插件与 MCP 服务器。 | [LingCore/WinShun](https://github.com/LingCore/WinShun) |
+
+三个应用的用户数据都不在安装目录（`luker` 在 `%APPDATA%\Luker`，`tauritavern` 在系统应用数据目录，`winshun` 在 `scoop\persist\winshun\data`），所以 `scoop update` 覆盖程序目录不会丢配置和聊天记录。
 
 ## 安装与升级
 
 ```pwsh
 scoop bucket add lisansas https://github.com/lisansas/scoop-bucket
-scoop install lisansas/winshun
+scoop install lisansas/winshun    # 换成 lisansas/luker、lisansas/tauritavern 也一样
 
 # 之后升级
 scoop update
 scoop update winshun
 ```
 
-bucket 别名可以随便取，例如 `scoop bucket add mine https://github.com/lisansas/scoop-bucket`，把下面命令里的 `lisansas` 换成自己的别名即可。
+bucket 别名可以随便取，例如 `scoop bucket add mine https://github.com/lisansas/scoop-bucket`，把上面命令里的 `lisansas` 换成自己的别名即可。
 
-### winshun 的注意事项
+### 注意事项
 
-- 键盘拦截、NTFS 索引等功能需要管理员权限。
-- 用户数据放在 `scoop\persist\winshun\data`，升级不会丢。
-- 升级前建议先退出 WinShun，文件被占用时覆盖会失败。
-- 软件内的增量更新只下载变化的部分，Scoop 走的是完整便携包，两者数据格式一致。
+- `winshun`：键盘拦截、NTFS 索引等功能需要管理员权限；升级前先退出 WinShun，文件被占用时覆盖会失败；软件内的增量更新只下载变化的部分，Scoop 走的是完整便携包，两边数据格式一致。
+- `luker`、`tauritavern`：应用内的更新提示请忽略，统一用 `scoop update` 升级，否则会额外装一份。
 
 ## 维护方式
 
-- [Excavator](https://github.com/ScoopInstaller/GithubActions) 每 4 小时跑一次 `checkver` / `autoupdate`，上游发版后会自动提交 `winshun: Update to version x.y.z`。
+- [Excavator](https://github.com/ScoopInstaller/GithubActions) 每 4 小时跑一次 `checkver` / `autoupdate`，上游发版后自动提交 `<app>: Update to version x.y.z`。
 - 每次 push 都会跑 [CI](https://github.com/lisansas/scoop-bucket/actions/workflows/ci.yml)，检查 manifest 语法、URL 可达性和描述等。
-- 手动更新线上版本：在 `bucket/` 目录执行 `.\..\bin\checkver.ps1 winshun -Update`，再 `.\..\bin\checkhashes.ps1 winshun`。
+- 手动更新某个 manifest：在 `bucket/` 目录执行 `..\bin\checkver.ps1 <app> -Update`，再 `..\bin\checkhashes.ps1 <app>`。
 
 ## License
 

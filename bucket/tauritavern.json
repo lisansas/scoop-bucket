@@ -1,0 +1,39 @@
+{
+    "version": "2.5.0",
+    "description": "用 Tauri + Rust 重写的 SillyTavern：流式渲染与分词大幅提速，支持 Chat Completion 与 Text Completion，另有 Android、iOS 与鸿蒙客户端。",
+    "homepage": "https://tauritavern.github.io",
+    "license": "AGPL-3.0",
+    "notes": [
+        "数据默认在系统的应用数据目录，可在 设置 → 系统 → 数据目录 里迁移到自选路径，重启后生效。",
+        "若改过数据目录，安装目录里的 tauritavern-runtime.json 会被升级覆盖，请记下自己选的路径以便重新设置。"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Darkatse/TauriTavern/releases/download/v2.5.0/TauriTavern-2.5.0-windows-x64-setup.exe",
+            "hash": "d60e3232a4fb2e872b5a670a609b4e028315a470cbe7518f7c9010aa3b80f3ff"
+        }
+    },
+    "installer": {
+        "script": [
+            "Expand-7zipArchive \"$dir\\$fname\" -Removal",
+            "Remove-Item \"$dir\\`$PLUGINSDIR\" -Recurse -Force -ErrorAction SilentlyContinue",
+            "Remove-Item \"$dir\\uninstall.exe\" -Force -ErrorAction SilentlyContinue"
+        ]
+    },
+    "shortcuts": [
+        [
+            "tauritavern.exe",
+            "TauriTavern"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/Darkatse/TauriTavern"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Darkatse/TauriTavern/releases/download/v$version/TauriTavern-$version-windows-x64-setup.exe"
+            }
+        }
+    }
+}
