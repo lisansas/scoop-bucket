@@ -1,5 +1,5 @@
 {
-    "version": "2.5.0",
+    "version": "2.5.1",
     "description": "用 Tauri + Rust 重写的 SillyTavern：流式渲染与分词大幅提速，支持 Chat Completion 与 Text Completion，另有 Android、iOS 与鸿蒙客户端。",
     "homepage": "https://tauritavern.github.io",
     "license": "AGPL-3.0",
@@ -9,8 +9,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Darkatse/TauriTavern/releases/download/v2.5.0/TauriTavern-2.5.0-windows-x64-setup.exe",
-            "hash": "d60e3232a4fb2e872b5a670a609b4e028315a470cbe7518f7c9010aa3b80f3ff"
+            "url": "https://github.com/Darkatse/TauriTavern/releases/download/v2.5.1/TauriTavern-2.5.1-windows-x64-setup.exe",
+            "hash": "e7d2bd0dc4252fc5fb94633162627dbf015063a087dbbe5743b9b46f0c54c4b9"
         }
     },
     "installer": {
@@ -20,9 +20,7 @@
             "Remove-Item \"$dir\\uninstall.exe\" -Force -ErrorAction SilentlyContinue"
         ]
     },
-    "post_install": [
-        "New-Item -ItemType File -Path \"$dir\\portable.flag\" -Force | Out-Null"
-    ],
+    "post_install": "New-Item -ItemType File -Path \"$dir\\portable.flag\" -Force | Out-Null",
     "persist": [
         "data",
         "logs",
