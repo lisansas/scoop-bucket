@@ -12,8 +12,9 @@
 | `luker` | 面向高级用户的 LLM 前端，兼容 SillyTavern 的角色扮演聊天平台：记忆图谱、多智能体编排、Workbench 工作台与请求检查器，自带桌面端。 | [funnycups/Luker](https://github.com/funnycups/Luker) |
 | `tauritavern` | 用 Tauri + Rust 重写的 SillyTavern：流式渲染与分词大幅提速，支持 Chat Completion 与 Text Completion。 | [Darkatse/TauriTavern](https://github.com/Darkatse/TauriTavern) |
 | `winshun` | 免费开源的 Windows 快速搜索启动器：拼音秒搜文件、Word/Excel/PDF 全文搜索、剪贴板历史、任务栏搜索框、插件与 MCP 服务器。 | [LingCore/WinShun](https://github.com/LingCore/WinShun) |
+| `yomifolio` | 自托管的漫画/画集库服务器：扫描 ZIP/CBZ、RAR/CBR，内置网页阅读器与离线缓存，支持 OPDS、Mihon API、KOReader 同步。 | [Nieole/yomifolio](https://github.com/Nieole/yomifolio) |
 
-三个都是**便携式安装**，用户数据全在 `%SCOOP%\persist\<app>` 下，`scoop update` 覆盖程序目录不会丢，卸载时默认也保留（`scoop uninstall -p` 才会一并删除）：
+`luker`、`tauritavern`、`winshun` 都是**便携式安装**，用户数据全在 `%SCOOP%\persist\<app>` 下，`scoop update` 覆盖程序目录不会丢，卸载时默认也保留（`scoop uninstall -p` 才会一并删除）：
 
 | 应用 | 便携方式 |
 | --- | --- |
@@ -21,11 +22,13 @@
 | `tauritavern` | `post_install` 在程序目录写 `portable.flag`，应用进入便携模式，`data`、`logs`、`.data-archive` 都留在程序目录并被 persist 接管。 |
 | `winshun` | 直接 `persist` 它的 `data` 目录。 |
 
+`yomifolio` 是服务端程序，只装一个可执行文件并注册 `yomifolio` 命令；它的 `config.yaml` 和 `data\` 建在**运行时的当前目录**，固定在一个目录里启动即可，换目录会被当成全新安装。
+
 ## 安装与升级
 
 ```pwsh
 scoop bucket add lisansas https://github.com/lisansas/scoop-bucket
-scoop install lisansas/winshun    # 换成 lisansas/luker、lisansas/tauritavern 也一样
+scoop install lisansas/winshun    # 换成 lisansas/luker、lisansas/tauritavern、lisansas/yomifolio 也一样
 
 # 之后升级
 scoop update
@@ -39,6 +42,7 @@ bucket 别名可以随便取，例如 `scoop bucket add mine https://github.com/
 - `winshun`：键盘拦截、NTFS 索引等功能需要管理员权限；升级前先退出 WinShun，文件被占用时覆盖会失败；软件内的增量更新只下载变化的部分，Scoop 走的是完整便携包，两边数据格式一致。
 - `luker`：应用内更新检查已由环境变量关掉，统一用 `scoop update luker`；之前在 `%APPDATA%\Luker` 有旧数据的不会自动迁移，可在 用户设置 → 账户 → 存储 里改数据目录。
 - `tauritavern`：应用内更新只提示下载、不会自行安装；想在启动时不再弹提示，可在版本设置里关掉更新弹窗。
+- `yomifolio`：服务端程序，默认监听 `0.0.0.0:8080` 且没有 HTTPS，初始化管理员之前不要把端口暴露到公网；只想本机访问可在 `config.yaml` 里设 `server.host: 127.0.0.1`；数据（`config.yaml`、`data\`）在当前工作目录，请在固定目录里运行。
 
 ## 维护方式
 

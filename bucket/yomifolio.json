@@ -1,0 +1,32 @@
+{
+    "version": "1.15.0",
+    "description": "自托管的漫画/画集库服务器：扫描 ZIP/CBZ、RAR/CBR 并建立 SQLite 索引，内置网页阅读器（分页、双页、条漫与离线缓存），支持 OPDS、Mihon API 与 KOReader 同步。",
+    "homepage": "https://github.com/Nieole/yomifolio",
+    "license": "Apache-2.0",
+    "notes": [
+        "服务端程序：在任意目录运行 yomifolio，然后打开 http://localhost:8080 创建管理员、添加漫画库目录。",
+        "config.yaml 和 data\\（manga.db、cache、日志）建在当前工作目录；请固定在一个目录里运行，换目录会被当成全新安装。",
+        "默认监听 0.0.0.0:8080 且没有 HTTPS，完成初始化前不要把端口暴露到公网；只想本机访问可在 config.yaml 里设 server.host: 127.0.0.1。"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Nieole/yomifolio/releases/download/v1.15.0/yomifolio-v1.15.0-windows-amd64.exe#/yomifolio.exe",
+            "hash": "990cbf8c3f19b59a4a3f40b03595f3586a57d63ef325b0ad050e5375055275d7"
+        }
+    },
+    "bin": "yomifolio.exe",
+    "checkver": {
+        "github": "https://github.com/Nieole/yomifolio"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Nieole/yomifolio/releases/download/v$version/yomifolio-v$version-windows-amd64.exe#/yomifolio.exe"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt",
+            "regex": "(?m)^([a-fA-F0-9]{64})\\s+$basename$"
+        }
+    }
+}
