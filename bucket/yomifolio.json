@@ -1,5 +1,5 @@
 {
-    "version": "1.15.0",
+    "version": "1.16.0",
     "description": "自托管的漫画/画集库服务器：扫描 ZIP/CBZ、RAR/CBR 并建立 SQLite 索引，内置网页阅读器（分页、双页、条漫与离线缓存），支持 OPDS、Mihon API 与 KOReader 同步。",
     "homepage": "https://github.com/Nieole/yomifolio",
     "license": "Apache-2.0",
@@ -10,8 +10,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Nieole/yomifolio/releases/download/v1.15.0/yomifolio-v1.15.0-windows-amd64.exe#/yomifolio.exe",
-            "hash": "990cbf8c3f19b59a4a3f40b03595f3586a57d63ef325b0ad050e5375055275d7"
+            "url": "https://github.com/Nieole/yomifolio/releases/download/v1.16.0/yomifolio-v1.16.0-windows-amd64.exe#/yomifolio.exe",
+            "hash": "d6beabeb33fa986894a4de1e795618da55af88f54fe0a65488d75870e7656441"
         }
     },
     "bin": "yomifolio.exe",
